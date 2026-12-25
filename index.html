@@ -488,15 +488,7 @@ figure.mn figcaption{font-size:16px;margin-top:.35rem;text-align:left}
 <div id="km-pages"></div>
 <p>Без перекрёстков у нас кольцо. Один перекрёсток даёт завиток. Какую бы ветвь мы ни положили сверху, завиток можно снять. А если перекрёстков два?</p>
 <details class="k-fold"><summary>Почему двух перекрёстков мало</summary><div class="k-inner">
-<p><strong>1. Отметим два перекрёстка, X и Y.</strong> Из X выходят четыре конца. Пойдём по каждому до ближайшего перекрёстка. Вариантов два. Либо какая-то дорожка возвращается в X, либо все четыре ведут в Y.</p>
-<div class="k-case" data-case="1"></div>
-<p><strong>2. Попробуем провести все четыре дорожки из X в Y.</strong> Вдоль каждой можно провести пальцем. На перекрёстке продолжаем прямо, на противоположную ветвь. Перепрыгивать на соседнюю нельзя.</p>
-<div class="k-case" data-case="2"></div>
-<p>Начнём с верхней жёлтой дорожки. В Y продолжим по той, что лежит напротив. Она вернёт нас в X. А там напротив неё окажется та самая верхняя дорожка, с которой мы начали. Мы уже замкнули круг. Две голубые дорожки образуют ещё один круг.</p>
-<p>Почему нельзя соединить дорожки в другом порядке? Между X и Y они не пересекаются. Если поменять местами две соседние дорожки, понадобится ещё один перекрёсток. Значит, противоположные дорожки у X останутся противоположными и у Y.</p>
-<p><strong>3. Но у нас один шнур.</strong> Значит, есть дорожка из X обратно в X. Она образует завиток. Два оставшихся конца X уходят к Y, и у Y тоже остаётся пара концов для завитка.</p>
-<div class="k-case" data-case="0"></div>
-<p><strong>4. Снимем завитки по очереди.</strong> Выберем петлю, внутри которой больше ничего нет. Какую бы ветвь мы ни положили сверху, петлю можно раскрутить. Останется один перекрёсток, а этот случай мы уже разобрали.</p>
+<div class="two-proof"><div class="two-thesis"><strong>Утверждение.</strong> Если на диаграмме всего два перекрёстка, узел можно распутать.</div><div class="two-proof-label">Доказательство</div><div class="two-line"><div class="two-copy"><b>1.</b><div><strong>Пусть из X в Y ведут четыре дорожки.</strong> Между X и Y они не пересекаются. Поэтому на обоих концах напротив 1 лежит 3, напротив 2 — 4.</div></div><div class="two-image" data-case="1"></div></div><div class="two-line"><div class="two-copy"><b>2.</b><div><strong>На перекрёстке идём прямо.</strong> По 1 идём из X в Y, по 3 возвращаемся в X и снова попадаем на 1. Дорожки 2 и 4 образуют второй шнур. А у нас один!</div></div><div class="two-image" data-case="2"></div></div><div class="two-line"><div class="two-copy"><b>3.</b><div><strong>Значит, есть петля из X в X.</strong> Две другие ветви ведут к Y. Два оставшихся конца в Y образуют вторую петлю. Снимем оба завитка — получим кольцо.</div></div><div class="two-image" data-case="0"></div></div></div>
 </div></details>
 <p>Ноль, один, два перекрёстка — пока получилось только кольцо. С тремя перекрёстками впервые появляется шанс найти что-то новое.</p>
 <div class="k-sub">Три перекрёстка</div>
@@ -1303,6 +1295,17 @@ body[data-zhanr="statya"] .stream figure p.article-credit,
 .k-eight svg{height:clamp(88px,11vw,155px)}
 .stream .k-inner #km-jones{width:100%;max-width:980px;float:none;margin:1em auto;clear:both}
 @media(max-width:680px){.k-six{grid-template-columns:repeat(3,minmax(0,1fr))}.k-eight{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stream .two-proof{clear:both;display:grid;line-height:1.21;font-size:clamp(16px,1.42vw,20px)}
+.stream .two-thesis{font-size:1.04em;margin:.2em 0}
+.stream .two-proof-label{font-style:italic;margin:.16em 0 .28em}
+.stream .two-line{display:grid;grid-template-columns:65% 35%;align-items:center}
+.stream .two-copy{padding:4px 1em 4px 0;display:grid;grid-template-columns:1.38em 1fr}
+.stream .two-image{position:relative;background:#172733;display:grid;place-items:center;height:clamp(102px,9.25vw,142px)}
+.stream .two-image svg{display:block;width:94%;height:100%;max-height:clamp(100px,9vw,140px)}
+.stream .two-image::before{content:attr(data-step);position:absolute;left:8px;top:4px;color:#c0d0da;font:15px system-ui}
+.stream .k-fold:has(.two-proof) summary{padding-block:.4em}
+.stream .k-fold:has(.two-proof) .k-inner{padding-bottom:.25em}
+@media(max-width:720px){.stream .two-line{grid-template-columns:1fr}.stream .two-image{height:115px}.stream .two-image svg{max-height:110px}.stream .two-copy{padding:.52em 0}.stream .two-proof{font-size:16px}}
 
 /* основа страницы: масштаб макета 1000 px, фон-решётка, текст .panel, заголовки, ритм отступов, таблицы, подписи (списки — 11-spiski)
    Зависит от: tokeny.css (переменные).
@@ -4677,14 +4680,32 @@ window.vortex=function(root){
   return '<svg role="img" aria-label="Тень '+(i+1)+(mask<0?'':', вариант '+(mask+1))+'" width="100%" height="100%" viewBox="'+[a,b,Math.max(...x)+10-a,Math.max(...y)+10-b].join(' ')+'">'+d+'</svg>'
  }
  function two(mode){
-  const svg=d=>'<svg width="100%" height="100%" viewBox="0 0 760 315" fill="none" stroke-width="8" stroke-linecap="round">'+d+'</svg>';
-  if(mode===0)return svg('<g fill="#eaf1ed" font-size="29" text-anchor="middle" font-family="Arial"><text x="250" y="94">X</text><text x="510" y="94">Y</text></g><g stroke="'+ink+'"><path d="M250 150C145 15 45 45 45 150S145 285 250 150C315 65 445 65 510 150S715 285 715 150S575 65 510 150C445 235 315 235 250 150"/></g><path stroke="'+amber+'" d="M250 150C145 15 45 45 45 150S145 285 250 150"/><path stroke="'+cyan+'" d="M510 150C575 235 715 285 715 150S575 65 510 150"/>');
-  let s='';
-  for(let j=0;j<4;j++){
-   const col=mode===1?ink:[amber,cyan,amber,cyan][j];
-   s+='<path stroke="'+col+'" d="'+['M215 155 C64 20 332 20 380 20 S696 20 545 155','M215 155 C290 88 470 88 545 155','M215 155 C290 222 470 222 545 155','M215 155 C64 290 332 290 380 290 S696 290 545 155'][j]+'"/>'
+  const words=(x,y,label,c=ink,size=40)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-family="Arial,sans-serif" fill="${c}">${label}</text>`;
+  const line=(d,c=ink,w=8)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  let s='',desc='';
+  if(mode===0){
+   // Один обход. Теневая диаграмма, цвет выделяет два снимаемых завитка.
+   const l='M175 150 C70 12 16 79 16 150 C16 221 70 288 175 150';
+   const r='M475 150 C580 288 634 221 634 150 C634 79 580 12 475 150';
+   s=line(l,amber)+line(r,amber)+line('M175 150 C250 52 400 52 475 150 M475 150 C400 248 250 248 175 150')+words(175,76,'X')+words(475,76,'Y');
+   desc='Один шнур. У X и у Y по одному завитку';
+  }else{
+   const roads=['M160 150 C38 42 195 30 325 30 S612 42 490 150',
+                'M160 150 C235 84 415 84 490 150',
+                'M160 150 C235 216 415 216 490 150',
+                'M160 150 C38 258 195 270 325 270 S612 258 490 150'];
+   roads.forEach((d,i)=>{
+    const c=mode===1?ink:[amber,cyan,amber,cyan][i], y=[30,100.5,199.5,270][i];
+    s+=line(d,c)+`<circle cx="325" cy="${y}" r="22" fill="${bg}" stroke="${c}" stroke-width="2.5"/>`+words(325,y,i+1,c,34);
+    if(mode===2){
+     const x=398,dy=[1.8,5.5,-5.5,-1.8][i];
+     s+=`<g transform="translate(${x} ${y+dy}) rotate(${[4,10,170,176][i]})"><path d="M17 0L-11 -14V14Z" fill="${c}"/></g>`;
+    }
+   });
+   s+=words(93,150,'X')+words(557,150,'Y');
+   desc=mode===1?'Четыре пути из X в Y без промежуточных пересечений':'Два замкнутых шнура. Жёлтый по 1 и 3, голубой по 2 и 4';
   }
-  return svg(s+'<g fill="#eaf1ed" font-size="29" text-anchor="middle" font-family="Arial"><text x="159" y="165">X</text><text x="601" y="165">Y</text></g>')
+  return `<svg role="img" aria-label="${desc}" width="100%" height="100%" viewBox="0 0 650 300" fill="none">${s}</svg>`
  }
  window.shadowAtlas={draw,two,forms};
 })();
@@ -4692,7 +4713,21 @@ window.vortex=function(root){
 ;
 (()=>{
  const {draw,two}=window.shadowAtlas;
- for(const el of document.querySelectorAll('[data-case]'))el.innerHTML=two(+el.dataset.case);
+ document.querySelectorAll('[data-case]').forEach((el,i)=>{el.dataset.step=i+1;el.innerHTML=two(+el.dataset.case)});
+ const fold=document.querySelector('.two-proof').closest('details');
+ fold.addEventListener('toggle',()=>{
+   if(!fold.open)return;
+   // В ленте масштабируется колонка. Берём реальные границы после перерасчёта.
+   const align=()=>{
+     if(!fold.open)return;
+     const r=fold.getBoundingClientRect();
+     const top=Math.max(8,(innerHeight-r.height)/2);
+     if(r.bottom>innerHeight || r.top<0)
+       window.scrollBy({top:r.top-top,behavior:'instant'});
+   };
+   requestAnimationFrame(()=>requestAnimationFrame(align));
+   setTimeout(align,300);
+ });
  const root=document.querySelector('#km-atlas');
  const choices=document.createElement('div'),answers=document.createElement('div');
  choices.className='k-six';answers.className='k-eight';
