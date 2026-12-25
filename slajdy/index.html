@@ -3175,12 +3175,22 @@ function installDesk(){
   revision=rev;
   route=pages.map((p,i)=>i).filter(i=>!['special'].includes(pages[i].group)&&!(compact&&compactCuts.has(pages[i].sid)));
   const included=new Set(route);
-  const sum=route.reduce((a,i)=>a+pages[i].pace[0],0);
+  // В сорокаминутном показе у финала неизменные пять минут.
+  const finale=pages.findIndex(p=>p.sid==='chast-6');
+  const endTime=Math.min(300,total()/4);
+  const weights=[0,0];
+  const fixed=i=>pages[i].sid==='zvenya-1'?Math.min(40,total()/30):0;
+  let reserved=0;
+  for(const i of route){
+    if(fixed(i))reserved+=fixed(i);
+    else weights[+(i>=finale)]+=pages[i].pace[0];
+  }
+  const scale=[(total()-endTime-reserved)/weights[0],endTime/weights[1]];
   let t=0;
   plan=pages.map((p,i)=>{
-    const from=Math.round(t*total()/sum);
-    if(included.has(i))t+=p.pace[0];
-    const end=Math.round(t*total()/sum);
+    const from=Math.round(t);
+    if(included.has(i))t+=fixed(i)||p.pace[0]*scale[+(i>=finale)];
+    const end=Math.round(t);
     return {from,end,budget:end-from||p.pace[0],extra:!included.has(i)};
   });
  }
