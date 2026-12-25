@@ -671,7 +671,7 @@ window.knotMist=function knotMist(canvas,driver=window,stopped=()=>false){
     const a=cos(yaw),b=sin(yaw),c=cos(pitch),d=sin(pitch),e=cos(roll),f=sin(roll);
     const rotate=(x,y,z)=>[x*a*e+(x*b-z*a)*d*f-y*c*f+z*b*e,
       x*a*f-(x*b-z*a)*d*e+y*c*e+z*b*f,(z*a-x*b)*c-y*d];
-    const project=([x,y,z])=>[1017+x*1590/(1780-z),405+y*1590/(1780-z),z];
+    const project=([x,y,z])=>[1017+x*1480/(1780-z),405+y*1480/(1780-z),z];
     ctx.globalCompositeOperation='lighter';
     glow(1010,406,478,'rgba(10,45,73,.34)');
     const chunks=[];
@@ -719,8 +719,8 @@ window.knotMist=function knotMist(canvas,driver=window,stopped=()=>false){
           const s=samples[i%n],{p,u,v}=s;
           const q=s.angle+angle+.49*sin((3+family)*s.t+family*1.7+.31*time)+.11*sin(13*s.t+phase+.7*time);
           const radius=r*s.h;
-          const l=radius*cos(q),m=radius*sin(q),k0=1780/(1780-p[2]-m*v[2]);
-          ctx.lineTo(1017+k0*(p[0]+l*u[0]+m*v[0]),424+k0*(p[1]+l*u[1]+m*v[1]));
+          const l=radius*cos(q),m=radius*sin(q),k0=1480/(1780-p[2]-m*v[2]);
+          ctx.lineTo(1017+k0*(p[0]+l*u[0]+m*v[0]),405+k0*(p[1]+l*u[1]+m*v[1]));
         }
         ctx.stroke();
       }
