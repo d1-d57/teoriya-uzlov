@@ -2393,15 +2393,19 @@ window.unloop=function unloop(root,direction){
 })();
 
 const trio=(p,labels)=>row(...Array.from('АБВ',(l,i)=>'<div class="fig">'+knot(l,i===1?p:0)+l+(labels?' · '+labels[i]:'')+'</div>'));
-['Сколько здесь разных узлов?','Проследим за нитью','Как снять последний завиток?','А и В тоже можно распутать?'].forEach((q,i)=>{
- add('vote',q,trio(Math.max(0,i-1)),(root,dir)=>{
+['Голосование','Два прохода сверху','Последняя петля'].forEach((q,i)=>{
+ add('vote',q,trio(i),(root,dir)=>{
  const center=root.querySelectorAll('svg')[1];
  const draw=p=>{
    let x=76+68*(1-p);
    center.innerHTML=diagram('Б',p)+(p<1?path(`M76 40 C76 62 ${x} 70 ${x} 92 C${x} 114 76 122 76 144`,'var(--link)'):'');
  };
- if(i===1)draw(0);
- if(i>=2&&dir>0)return animate(1850,t=>draw(i-2+(1-Math.cos(t*Math.PI))/2))
+ if(i===0||dir<=0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const lead=i===1?950:160;
+ return animate(lead+1850,t=>{
+  const u=Math.max(0,Math.min(1,(t*(lead+1850)-lead)/1850));
+  draw(i-1+(1-Math.cos(u*Math.PI))/2);
+ });
  })
 });
 (()=>{
